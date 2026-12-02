@@ -2176,7 +2176,6 @@ FCドライバのバインドが<block ref="b9ca0a083600812be33f42f91f00492c" pr
   <block id="a5c716013078dd15638d6d9cf1466975" category="list-text">Oracle Linux KVMと仮想化について学ぶ</block>
   <block id="b3e018ca1c4737bdf435a321f361476b" category="paragraph">Oracle Linux は KVM ホストとして機能できます。これにより、Linux カーネルベースの仮想マシン (KVM) テクノロジを使用して、単一の物理サーバー上で複数の仮想マシンを実行できるようになります。オープンソースの oVirt プロジェクトから構築された Oracle Linux Virtualization Manager を使用すると、複数の Oracle Linux KVM ホストを管理およびサポートできます。KVM ホストでは、 ONTAP LUN に対して明示的なホスト構成設定は必要ありません。</block>
   <block id="96839076af527faadb578a71a5e32033" category="paragraph">Oracle Linux 9.x の NVMe-oF には、次の既知の制限があります。</block>
-  <block id="01d327bb6410ed7ce1a3a75754002849" category="paragraph">Oracle Linux 9.xホストはNVMe-oFのデフォルトのiopolicyを次のように設定します。<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>。Oracle Linux 9.6以降では、iopolicyを次のように変更できます。<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block> udev ルール ファイルを変更します。</block>
   <block id="b9908e7dd449843af949631c92e15e09" category="list-text">NetApp ONTAPコントローラの iopolicy を設定する行を見つけます。</block>
   <block id="87a7f5650d1515a9aa05f05e2e75e27c" category="paragraph">次の例は、ルールの例を示しています。</block>
   <block id="84acde248a4e307a6672632785153fc4" category="admonition">新しい iopolicy は、一致するNetApp ONTAPコントローラ デバイスに自動的に適用されます。再起動は不要です。</block>
@@ -2320,7 +2319,6 @@ FCドライバのバインドが<block ref="b9ca0a083600812be33f42f91f00492c" pr
   <block id="026e7910f8597707ea78ced9009402b0" category="paragraph">Oracle Linux 10.xホストは、NVMe-oFのデフォルトのiopolicyを<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>に設定します。udevルールファイルを変更することで、iopolicyを<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>に変更できます。</block>
   <block id="93653ae68b7f62e4baef589277623491" category="paragraph">次の出力例は、NVMe/FC を使用する AFF、FAS、ASA、または ASA r2 システムの 2 ノード ONTAP コントローラでホストされているネームスペースを示しています。</block>
   <block id="6f412196079d9e58544081f4700ce25f" category="paragraph">次の出力例は、NVMe/TCPを使用するAFF、FAS、ASA、またはASA r2システムの2ノードONTAPコントローラでホストされているネームスペースを示しています。</block>
-  <block id="8ae4d61c82b1c9b58e4acbd1373806b2" category="cell">Oracle Linux 9.6 以降、nvme は「queue-depth」i/o ポリシーをサポートし、デフォルトのオプションとして有効になっています。</block>
   <block id="d3c49c5822283d264df05a1fd8b0870e" category="inline-link-macro">Oracle Linux 10 用の NVMe の設定</block>
   <block id="7d3306fa564ca0cc7f3c887e0359e138" category="cell"><block ref="7d3306fa564ca0cc7f3c887e0359e138" category="inline-link-macro-rx"></block></block>
   <block id="7d3905e0cba501e1167bfeb0ef23716d" category="inline-link-macro">ASA R2の詳細</block>
@@ -2415,7 +2413,6 @@ FCドライバのバインドが<block ref="b9ca0a083600812be33f42f91f00492c" pr
   <block id="d260773137ad0fe3e74f84c49c4bb99c" category="paragraph"><block ref="d91927ac11d01a60b7823e550f2dd7fb" category="inline-link-macro-rx"></block>.</block>
   <block id="895369022e2ee0b381f97a38ee89b758" category="admonition">AIXでは、MPIOが有効になるまで、SANブートディスクに対して見えるパスは1つだけである必要があります。AIXブートディスクをインストールまたは移行する場合、通常はホストのFCゾーニングを一時的に制限し、単一のFCイニシエータと単一のFCターゲットのみが含まれるようにする必要があります。PCMパッケージを含むHost Utilitiesをインストールした後、OSを再起動することでMPIOを完全に有効にできます。その時点で、追加のFCイニシエータとFCターゲットをゾーンに追加します。次に、<block ref="cec798dce2562ead48807f1d57e501c6" prefix=" " category="inline-code"></block>および<block ref="a693727332d96028bddba10ff4667b0a" prefix=" " category="inline-code"></block>を実行して、ブート構成を更新し、利用可能なすべてのパスを含めます。</block>
   <block id="d475935aee712cb287d615a6e4a26bc1" category="paragraph">次の例は、<block ref="d7deb22e6166f8cce87002f8f100fbe6" prefix=" " category="inline-code"></block>パッケージバージョンを示しています：</block>
-  <block id="a31e7639425bf11c737e817792079192" category="admonition">ONTAP 9.16.1 以降、NVMe/FV および NVMe/TCP は ASA r2 システム上のすべての最適化されたパスを報告します。</block>
   <block id="4de30eb95ca1be58be49ba22cf5473b6" category="paragraph">サポートされているSANホストは、NVMe over Fabrics（NVMe-oF）プロトコルを使用して、ONTAPをストレージターゲットとして使用するように構成できます。NVMe-oFには、NVMe over Fibre Channel（NVMe/FC）とNVMe over TCP（NVMe/TCP）が含まれます。ホストオペレーティングシステム（OS）とONTAPバージョンによっては、ホストOS上でNVMe/FCまたはNVMe/TCPプロトコル、あるいはその両方を設定および検証する必要があります。</block>
   <block id="7f62b6154d733a7947851f13f2d6bd38" category="inline-link">NVMeプロビジョニングの詳細</block>
   <block id="e3dfc2e9bc6b78cf280e7b9a8c0a2c82" category="list-text"><block ref="e3dfc2e9bc6b78cf280e7b9a8c0a2c82" category="inline-link-rx"></block></block>
@@ -2542,4 +2539,9 @@ FCドライバのバインドが<block ref="b9ca0a083600812be33f42f91f00492c" pr
   <block id="f6792f7b18dc0dcfa7d8bd38001b3244" category="doc">ONTAPストレージを使用するSANホストのFCPおよびiSCSI構成について学習します</block>
   <block id="d390486f41839a86a92302ba9db2ca70" category="sidebar">HP-UXコマンドリファレンス</block>
   <block id="2e3c4b115259342652d046e93d34c90b" category="sidebar">Solarisコマンドリファレンス</block>
+  <block id="b672998df3257b8d3f6d43594b907c85" category="paragraph">Oracle Linux 9.x リリースにおける iopolicy の変更点：</block>
+  <block id="778d5ea75acecd54837b3bbeb4fdbb82" category="list-text">Oracle Linux 9.7以降、デフォルトのiopolicyは<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>です。</block>
+  <block id="7311a412af8f3d42f35ecdabb610c733" category="list-text">Oracle Linux 9.6では、<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>はデフォルトのiopolicyですが、<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>は設定可能なオプションとして利用可能です。</block>
+  <block id="0106fcf349dfaee6dbc886508d4da55a" category="list-text">Oracle Linux 9.5以前の場合、<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>がサポートされている唯一のNVMe-oF iopolicyです。</block>
+  <block id="1ddbc1aaff9957fc7f5bca33f46f9df4" category="paragraph">Oracle Linux 9.6 を使用していて、iopolicy を<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>に変更したい場合は、udev ルールファイルを以下のように変更してください：</block>
 </blocks>

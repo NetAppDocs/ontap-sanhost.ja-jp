@@ -28,11 +28,6 @@ NVMe over Fabrics （NVMe-oF）を使用したホスト構成でサポートさ�
 | 9.16.1以降 
 
 
-| Oracle Linux 9.6 以降、nvme は「queue-depth」i/o ポリシーをサポートし、デフォルトのオプションとして有効になっています。  a| 
-9.6以降
-| 9.10.1以降 
-
-
 | Oracle LinuxホストとONTAPコントローラ間のNVMe/TCP経由の安全なインバンド認証がサポートされています。  a| 
 9.4以降
 | 9.12.1以降 
