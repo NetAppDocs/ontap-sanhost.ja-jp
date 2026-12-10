@@ -22,7 +22,7 @@ MPIO は NVMe デバイスを認識し、 NVMe デバイスはディスク管理
 ** PDORemovedPeriod ： * 130*
 
 
-. MPIO ポリシー * サブセット付きラウンドロビン * を選択します。
+. MPIOポリシー *Least Queue Depth* を選択します。
 . レジストリ値を変更します。
 +
 [listing]

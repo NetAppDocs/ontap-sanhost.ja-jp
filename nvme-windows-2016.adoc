@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: nvme-windows-2016.html 
 keywords: nvme, windows, enterprise 
-summary: Windows Server 2016を実行しているホストでONTAP LUNを使用するためにNVMe over Fibre Channel（NVMe/FC）を設定できます。 
+summary: ONTAPネームスペースで動作するように、Windows Server 2016を実行しているホストでNVMe over Fibre Channel（NVMe/FC）を構成できます。 
 ---
 = ONTAP向けにNVMe/FCを搭載したWindows Server 2016を構成
 :hardbreaks:
@@ -16,7 +16,7 @@ summary: Windows Server 2016を実行しているホストでONTAP LUNを使用�
 
 
 [role="lead"]
-Windows Server 2016を実行しているホストでONTAP LUNを使用するためにNVMe over Fibre Channel（NVMe/FC）を設定できます。
+ONTAPネームスペースで動作するように、Windows Server 2016を実行しているホストでNVMe over Fibre Channel（NVMe/FC）を構成できます。
 
 .このタスクについて
 Windows 2016のNVMe/FCホスト構成では、次のサポートを使用できます。設定プロセスを開始する前に、既知の制限事項も確認しておく必要があります。
@@ -97,7 +97,7 @@ MPIO は NVMe デバイスを認識し、 NVMe デバイスはディスク管理
 ** PDORemovedPeriod ： * 130*
 
 
-. MPIO ポリシー * サブセット付きラウンドロビン * を選択します。
+. MPIOポリシー *Least Queue Depth* を選択します。
 . レジストリ値を変更します。
 +
 [listing]

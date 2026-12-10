@@ -23,9 +23,9 @@ NVMe over Fabrics （NVMe-oF）を使用したホスト構成でサポートさ�
 | 特徴 | RHELホストバージョン | ONTAPのバージョン 
 
 
-| NVMe/FC および NVMe/TCP は、ASA r2 システムのすべての最適化されたパスを報告します  a| 
+| NVMe/FCおよびNVMe/TCPは、SVMのアクティブ / アクティブsan-multipathingフラグを使用して、最適化されたすべてのパスを報告します  a| 
 9.0以降
-| 9.16.1以降 
+| 9.19.1以降 
 
 
 | RHELホストとONTAPコントローラ間のNVMe/TCP経由の安全なインバンド認証がサポートされています。  a| 
@@ -100,4 +100,4 @@ NOTE: サポートされている構成の詳細については、link:https://m
 | 8シリーズ | link:nvme-rhel-8x.html["RHEL 8.x 用の NVMe の構成"] 
 |===
 .関連情報
-link:https://docs.netapp.com/us-en/ontap/san-admin/start-nvme-fc-service-svm-task.html["NVMeプロトコルの管理について学ぶ"^]
+link:https://docs.netapp.com/us-en/ontap/san-admin/start-nvme-fc-service-svm-task.html["NVMeプロトコルの管理について学ぶ"^] link:https://docs.netapp.com/us-en/ontap/san-admin/multipath-automatic-lif-failover-support.html#san-supported-multipath-configurations["SANマルチパスと自動LIFフェイルオーバーに対するONTAPのサポート"^]

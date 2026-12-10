@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: nvme-windows-2012r2.html 
 keywords: nvme, windows, enterprise 
-summary: Windows Server 2012 R2を実行しているホストでは、ONTAP LUNを使用するためにNVMe over Fibre Channel（NVMe/FC）を設定できます。 
+summary: Windows Server 2012 R2を実行しているホストで、ONTAPネームスペースと連携して動作するようにNVMe over Fibre Channel（NVMe/FC）を構成できます。 
 ---
 = ONTAP用のNVMe/FCを搭載したWindows Server 2012 R2の設定
 :hardbreaks:
@@ -16,7 +16,7 @@ summary: Windows Server 2012 R2を実行しているホストでは、ONTAP LUN�
 
 
 [role="lead"]
-Windows Server 2012 R2を実行しているホストでは、ONTAP LUNを使用するためにNVMe over Fibre Channel（NVMe/FC）を設定できます。
+Windows Server 2012 R2を実行しているホストで、ONTAPネームスペースと連携して動作するようにNVMe over Fibre Channel（NVMe/FC）を構成できます。
 
 .このタスクについて
 Windows Server 2012 R2のNVMe/FCホスト構成では、次のサポートを使用できます。設定プロセスを開始する前に、既知の制限事項も確認しておく必要があります。
@@ -97,7 +97,7 @@ MPIO は NVMe デバイスを認識し、 NVMe デバイスはディスク管理
 ** PDORemovedPeriod ： * 130*
 
 
-. MPIO ポリシー * サブセット付きラウンドロビン * を選択します。
+. MPIOポリシー *Least Queue Depth* を選択します。
 . レジストリ値を変更します。
 +
 [listing]

@@ -195,7 +195,6 @@
   <block id="e12372d6121f335ab4e6eea4bc8f1e6f" category="list-text">RetryCount ： * 6 *</block>
   <block id="54120b80a0abdcd4af10bf272d08459d" category="list-text">再試行間隔： * 1 *</block>
   <block id="85becc53ef98b63dce1fc3e1b356bd02" category="list-text">PDORemovedPeriod ： * 130*</block>
-  <block id="a0ae59a68ecc7cb46a13fb68c3b08410" category="list-text">MPIO ポリシー * サブセット付きラウンドロビン * を選択します。</block>
   <block id="2dca3dab4f027df43c5e5409a002b806" category="list-text">レジストリ値を変更します。</block>
   <block id="cfcd208495d565ef66e7dff9f98764da" category="cell">0</block>
   <block id="0a52730597fb4ffa01fc117d9e71e3a9" category="paragraph">例</block>
@@ -1130,26 +1129,20 @@ FCドライバのバインドが<block ref="b9ca0a083600812be33f42f91f00492c" pr
   <block id="70cefc9a608dc188dd16deb1397a1529" category="cell">MPIOサポートが指定されており、サーバがWindows Server 2016、2012 R2、2012、2008 R2、または2008の場合（Data ONTAP DSMが検出された場合を除く）</block>
   <block id="28c4a2aff9dab89964d88a9594119baa" category="cell">サーバがWindows Server 2016、2012 R2、2012、2008 R2、または2008の場合</block>
   <block id="e240b4a9acf4df1925780394d9f14be9" category="doc">ONTAP用のNVMe/FCを搭載したWindows Server 2025の設定</block>
-  <block id="1332a2397f4fcbb21e78a6e3c713af4b" category="paragraph">Windows Server 2025を実行しているホストでは、ONTAP LUNを使用するためにNVMe over Fibre Channel（NVMe/FC）を設定できます。</block>
   <block id="936aa4aa59385428bc622db0d7601422" category="paragraph">Windows 2025用のNVMe/FCホスト構成では、次のサポートを使用できます。設定プロセスを開始する前に、既知の制限事項も確認しておく必要があります。</block>
   <block id="1e6b2c27b558cd0699ca10f52adf7cee" category="paragraph">ONTAP 9.10.1以降では、Windows Server 2025でNVMe/FCがサポートされます。</block>
   <block id="62dc47abb3bb749d8074640021c80245" category="admonition">Broadcomには、Windows NVMe/FC用の外部ドライバが付属しています。これは、真のNVMe/FCドライバではありません。トランスレーショナルオーバーヘッドがパフォーマンスに影響するとは限りませんが、NVMe/FCのパフォーマンス上のメリットが失われます。そのため、WindowsサーバではNVMe/FCとFCPのパフォーマンスが同じですが、Linuxなどの他のオペレーティングシステムではNVMe/FCのパフォーマンスがFCPよりも大幅に優れています。</block>
   <block id="9d955c40c223a3d99336abaa0005165e" category="section-title">Broadcom FCアダプタの設定</block>
   <block id="2fe841686078dd687f3a792667f8b956" category="section-title">NVMeデバイスでMPIOを有効にする</block>
   <block id="72da748d73a42a301641d8386d5ccd84" category="section-title">NVMe/FC構成の検証</block>
-  <block id="e37b1cc77523d8fdebbd8a906862a304" category="summary">Windows Server 2012 R2を実行しているホストでは、ONTAP LUNを使用するためにNVMe over Fibre Channel（NVMe/FC）を設定できます。</block>
   <block id="2a4f572bfb226597f119fc014a2027e6" category="doc">ONTAP用のNVMe/FCを搭載したWindows Server 2012 R2の設定</block>
   <block id="38e75942057e2acd088cefeb91d3a25a" category="paragraph">Windows Server 2012 R2のNVMe/FCホスト構成では、次のサポートを使用できます。設定プロセスを開始する前に、既知の制限事項も確認しておく必要があります。</block>
   <block id="384913c95b694411ecc97e52c4fd81b1" category="paragraph">ONTAP 9.7以降では、Windows Server 2012 R2でNVMe/FCがサポートされます。</block>
-  <block id="0a75cdec971ef2b5a936bbfb76129003" category="summary">Windows Server 2016を実行しているホストでONTAP LUNを使用するためにNVMe over Fibre Channel（NVMe/FC）を設定できます。</block>
   <block id="2c3cd86c61fa3a40802b9cbd9aa1b264" category="doc">ONTAP向けにNVMe/FCを搭載したWindows Server 2016を構成</block>
   <block id="918da7d62848f1cca68a95a4cb9f048c" category="paragraph">Windows 2016のNVMe/FCホスト構成では、次のサポートを使用できます。設定プロセスを開始する前に、既知の制限事項も確認しておく必要があります。</block>
   <block id="a6c8aa67eaefff3cc4467e31bae8b830" category="paragraph">ONTAP 9.7以降では、Windows Server 2016でNVMe/FCがサポートされます。</block>
-  <block id="70a766ab0540f0ab26e0e875bd8d36f6" category="summary">Windows Server 2019を実行しているホストでONTAP LUNを使用するためにNVMe over Fibre Channel（NVMe/FC）を設定できます。</block>
-  <block id="f679945e06867d32db47f57ecd2d5d4b" category="paragraph">Windows Server 2019を実行しているホストでは、ONTAP LUNで処理するためにNVMe over Fibre Channel（NVMe/FC）を設定できます。</block>
   <block id="b7f4c93fc041774be908c564dd8dfa10" category="paragraph">Windows 2019のNVMe/FCホスト構成では、次のサポートを使用できます。設定プロセスを開始する前に、既知の制限事項も確認しておく必要があります。</block>
   <block id="99d2934d97078624f5f6051de1b097cf" category="paragraph">ONTAP 9.7以降では、Windows Server 2019でNVMe/FCがサポートされます。</block>
-  <block id="19a23d4f4a4ea3d0f3bb4d9585dd09f4" category="summary">Windows Server 2022を実行しているホストでONTAP LUNを使用するためにNVMe over Fibre Channel（NVMe/FC）を設定できます。</block>
   <block id="15959231e0ffc0cb978f1a4a3578f42b" category="doc">ONTAP向けのNVMe / FCを搭載したWindows Server 2022の構成</block>
   <block id="a94e07a9fc4da4898bb19865e9811596" category="paragraph">Windows 2022のNVMe/FCホスト設定では、次のサポートを使用できます。設定プロセスを開始する前に、既知の制限事項も確認しておく必要があります。</block>
   <block id="446a12d919c8ace091d69571c8964509" category="paragraph">ONTAP 9.7以降では、Windows Server 2022でNVMe/FCがサポートされます。</block>
@@ -1783,7 +1776,6 @@ FCドライバのバインドが<block ref="b9ca0a083600812be33f42f91f00492c" pr
   <block id="55b681d5bd903c1879888f64f2c2071a" category="paragraph">NVMe/TCP プロトコルは自動接続操作をサポートしていません。代わりに、NVMe/TCPサブシステムと名前空間をNVMe/TCPコマンドで検出することができます。<block ref="b640a0ce465fa2a4150c36b305c1c11b" prefix=" " category="inline-code"></block>または<block ref="d2cdac60ef2245cec13c7ecfb5c3b376" prefix=" " category="inline-code"></block>手動で操作します。</block>
   <block id="0e16c4ea2d6c980325dad5dad20b303f" category="list-text">イニシエーター ポートが、サポートされている NVMe/TCP LIF 全体で検出ログ ページ データを取得できることを確認します。</block>
   <block id="c66e8f141f367b0a5a1d201cc49ccc72" category="paragraph">ONTAP は、識別コントローラ データで最大データ転送サイズ (MDTS) が 8 であると報告します。つまり、最大 I/O 要求サイズは 1 MB までになります。  Broadcom NVMe/FCホストに1MBのI/Oリクエストを発行するには、<block ref="0de495b1d3c13e53ae08556231d825b9" prefix=" " category="inline-code"></block>の価値<block ref="63a7cb7a86eb0c84641936943496afaf" prefix=" " category="inline-code"></block>パラメータをデフォルト値の 64 から 256 に変更します。</block>
-  <block id="cfa5b6e557299c1ae7c635f08785f365" category="paragraph">Red Hat Enterpirse Linux (RHEL) ホストは、非対称名前空間アクセス (ANA) を備えた NVMe over Fibre Channel (NVMe/FC) および NVMe over TCP (NVMe/TCP) プロトコルをサポートします。  ANA は、iSCSI および FCP 環境における非対称論理ユニット アクセス (ALUA) と同等のマルチパス機能を提供します。</block>
   <block id="e8584093909cb01d1e4390beaad82a5f" category="paragraph">その<block ref="0578ea8f8272d56d0053a8f2cddaf7f4" prefix=" " category="inline-code"></block>そして<block ref="fbbb90e94554669f250473b3b15ddd4e" prefix=" " category="inline-code"></block>NVMe/FCに含まれるブートサービス<block ref="e1667929105bf030b9f367fc21f8d216" prefix=" " category="inline-code"></block>パッケージはシステムの起動時に自動的に有効になります。</block>
   <block id="b0e0bd8207ba62457f58c3e06f3f7bec" category="section-title">ONTAPのサポートと機能</block>
   <block id="3b2a75ebc087c7f3c4fa9ac0e2a92ebe" category="cell">ONTAPのバージョン</block>
@@ -1826,7 +1818,6 @@ FCドライバのバインドが<block ref="b9ca0a083600812be33f42f91f00492c" pr
   <block id="a280834ebf64082d80348b8606fd1022" category="paragraph">Windows ホスト ユーティリティは、ホスト コンピュータをNetApp SAN 上の仮想ディスク (LUN) に接続できるようにする、ドキュメント付きのソフトウェア プログラムのセットです。NetApp、 ONTAP LUN 管理をサポートし、テクニカル サポートが構成データを収集できるようにするために、最新の Windows ホスト ユーティリティをダウンロードしてインストールすることを推奨しています。</block>
   <block id="0dbfca139f278e370070260ca86e7bea" category="paragraph">Windowsホストユーティリティの設定とインストール情報については、 <block ref="0030a0ca2c8a5e3c1ffa16a150ed65f9" category="inline-link-macro-rx"></block> ドキュメントを参照し、Windows ホスト ユーティリティ バージョンのインストール手順を選択してください。</block>
   <block id="a3a87f35eaec11e7cfdeaa926efcea3e" category="doc">ONTAPストレージを使用して Windows Server 2025 を FCP および iSCSI 用に構成する</block>
-  <block id="be19d16101f490dcf123445eaace114d" category="paragraph">Windows ホスト ユーティリティは、Windows ホストをNetApp SAN 上の仮想ディスク (LUN) に接続できるようにする、ドキュメント付きのソフトウェア プログラムのセットです。Windows Server 2025 ホストに Windows ホスト ユーティリティをインストールすると、ホスト ユーティリティを使用してONTAP LUN での FCP および iSCSI プロトコル操作を管理できるようになります。。</block>
   <block id="198324955fafd67306806495fdc17bc3" category="section-title">ステップ2: Windowsの修正プログラムをインストールする</block>
   <block id="6ddbd1366aa70807a114ac035548f288" category="summary">Windows Server 2012 R2 ホストに Windows ホスト ユーティリティをインストールして、 ONTAP LUN を使用した FCP および iSCSI プロトコル操作を管理できるようにします。</block>
   <block id="0fa7328b9e38e8818cb96154139fd901" category="doc">ONTAPストレージを使用して Windows Server 2012 R2 を FCP および iSCSI 用に構成する</block>
@@ -1841,7 +1832,6 @@ FCドライバのバインドが<block ref="b9ca0a083600812be33f42f91f00492c" pr
   <block id="67205e91e6dec7087076a981693046ea" category="summary">Windows Server 2022 ホストに Windows ホスト ユーティリティをインストールして、 ONTAP LUN を使用した FCP および iSCSI プロトコル操作を管理できるようにします。</block>
   <block id="c837c9f198826f442b66f894573d645a" category="doc">ONTAPストレージを使用して Windows Server 2022 を FCP および iSCSI 用に構成する</block>
   <block id="5ace3cca365ccbdb8f0e3d9f7ad3cbc4" category="paragraph">Windows ホスト ユーティリティを使用すると、Windows ホストをNetApp SAN 上の仮想ディスク (LUN) に接続できます。Windows Server 2022 ホストに Windows ホスト ユーティリティをインストールして、 ONTAP LUN を使用した FCP および iSCSI プロトコル操作を管理できるようにします。</block>
-  <block id="389fe84231bcd8fc6a6af990aeeab91b" category="summary">ONTAPを使用した Windows Server 2025 の NVMe/FC ホスト構成。</block>
   <block id="97bff5b54b533dc2b2bd6dbc939719f5" category="summary">ONTAP LUN を使用した FCP および iSCSI プロトコル操作を管理するには、CentOS 8.x ホストに Linux ホスト ユーティリティをインストールします。</block>
   <block id="f41f106fe6317bf1fffbc4d33580f3d8" category="doc">ONTAPストレージの FCP と iSCSI 用に CentOS 8.x を構成する</block>
   <block id="cf833d77734e30b1539d8f93f0b110b0" category="paragraph">Linux ホスト ユーティリティ ソフトウェアは、 ONTAPストレージに接続された Linux ホスト用の管理および診断ツールを提供します。CentOS 8.x ホストに Linux ホスト ユーティリティをインストールすると、ホスト ユーティリティを使用してONTAP LUN での FCP および iSCSI プロトコル操作を管理できるようになります。</block>
@@ -2372,11 +2362,6 @@ FCドライバのバインドが<block ref="b9ca0a083600812be33f42f91f00492c" pr
   <block id="729803330c2c3ddc5602fa6a32ed6680" category="paragraph">次の出力例は、NVMe/FC を使用する AFF、FAS、ASA システムおよび ASA r2 システム用の 2 ノード ONTAP コントローラでホストされているネームスペースを示しています。</block>
   <block id="457f54f6cefd10b25a3bedd3ee0e4fa3" category="example-title">AFF、FAS、ASA出力例を表示します。</block>
   <block id="4cbc3c8523dd8f70db284b7defb44454" category="paragraph">次の出力例は、NVMe/TCP を使用する AFF、FAS、ASA システムおよび ASA r2 システム用の 2 ノード ONTAP コントローラでホストされているネームスペースを示しています。</block>
-  <block id="152a219de178a3ca66329209f7ce7693" category="list-title">RHEL 9.x リリースにおける iopolicy の変更点</block>
-  <block id="d50e8e44ca2747cb58745bf834bda611" category="list-text">RHEL 9.7以降、デフォルトのiopolicyはqueue-depthです。</block>
-  <block id="46a4bf76409792ef5635ae3fa7be3eca" category="list-text">RHEL 9.6では、ラウンドロビンがデフォルトのiopolicyですが、queue-depthは設定可能なオプションとして利用できます。</block>
-  <block id="b57931aaf40ed5847b49ce94e37ba2f9" category="list-text">RHEL 9.6より前は、ラウンドロビンがサポートされている唯一のNVMe-oF iopolicyです。</block>
-  <block id="199f707ebb9eba2ff990f4e6b8a03a49" category="paragraph">RHEL 9.6 を使用していて、iopolicy を<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>に変更したい場合は、udev ルールファイルを以下のように変更してください：</block>
   <block id="88694bea2b4bb7ab31183cf89c0abc9a" category="open-title">Oracle Linuxホスト</block>
   <block id="d62485a7a064d77caa624ec7d9c16f56" category="paragraph">ホストのマルチパスが正しく構成されていることを確認するには、<block ref="dd5ff67ba72768d33f75e645aa2b8e56" prefix=" " category="inline-code"></block>が定義されており、NetApp推奨設定がONTAP LUNに対して構成されていることを確認してください。</block>
   <block id="8f398c60279f151c939d64302e2a552a" category="paragraph">*ASA設定*</block>
@@ -2424,7 +2409,6 @@ FCドライバのバインドが<block ref="b9ca0a083600812be33f42f91f00492c" pr
   <block id="ea569ff3bb61f79534f9c5695e9f2ba5" category="list-text">マルチパスを初めて設定する場合は、推奨設定を読み込むためにマルチパスサービスを有効にして起動する必要がある場合があります。</block>
   <block id="56571ab49f1dbbf252bb35616e87d98c" category="paragraph">ホストが他のベンダーの LUN に接続されていて、マルチパスパラメータ設定のいずれかが上書きされている場合は、既存のスタンザを変更するか、ONTAP LUN に特化して適用される<block ref="75e4fe3614f22a29e01e641985631179" prefix=" " category="inline-code"></block>ファイルに新しいスタンザを追加して修正する必要があります。ホストに適用される変更点を確認するには、ファイル内を下にスクロールする必要があります。パラメーターを修正しないと、ONTAP LUN が期待どおりに動作しない可能性があります。</block>
   <block id="59b5348a7567441239c202a92900a372" category="paragraph">ホストが他のベンダーの LUN に接続されていて、マルチパスパラメータ設定のいずれかが上書きされている場合は、既存のスタンザを変更するか、ONTAP LUN に特化して適用される<block ref="9ac80d53ede05256c28cf9e043eb423c" prefix=" " category="inline-code"></block>ファイルに新しいスタンザを追加することで修正する必要があります。ホストに適用される変更点を確認するには、ファイル内を下にスクロールする必要があります。パラメーターを修正しないと、ONTAP LUN が期待どおりに動作しない可能性があります。</block>
-  <block id="ff77ba7bf94da41f58968cd6238bef1b" category="admonition">推奨されるMPIOポリシーは、サブセット付きラウンドロビンです。</block>
   <block id="93499fb92b162d002d9b600c8e5d0fc9" category="example-title">CLIの例を表示する</block>
   <block id="ba15363da34b1cb74efc52c7595d9fcc" category="example-title">UIの例を表示する</block>
   <block id="9a10cb01a5cb2622f636682b5ef50282" category="summary">Ubuntu 26.04 ホストに Linux Host Utilities をインストールして、ONTAP LUN との FCP および iSCSI プロトコル操作を管理します。</block>
@@ -2553,4 +2537,29 @@ FCドライバのバインドが<block ref="b9ca0a083600812be33f42f91f00492c" pr
   <block id="a315ccd727ffbde312726035e4853e66" category="paragraph">SUSE Linux Enterprise Server 16.xホストとONTAPコントローラ間のNVMe/TCPで、セキュアなインバンド認証がサポートされています。</block>
   <block id="53b30fb2a53347506bcf15df58e19509" category="list-text"><block ref="0abba4c229dffedc73be0d420eaa0f83" prefix=" " category="inline-code"></block>を確認します：</block>
   <block id="c2a9eb2dd2516a26672215ea93acb379" category="list-text">指定されたONTAPサブシステムへのTLS接続を確認します：</block>
+  <block id="1d090f0f7c0546025df18295c65d58fa" category="paragraph">Red Hat Enterprise Linux（RHEL）ホストは、非対称ネームスペースアクセス（ANA）によるNVMe over Fibre Channel（NVMe/FC）およびNVMe over TCP（NVMe/TCP）プロトコルをサポートしています。ANAは、iSCSIおよびFCP環境における非対称論理ユニットアクセス（ALUA）と同等のマルチパス機能を提供します。</block>
+  <block id="9cae67a7cd42c852bb849799aa22f930" category="list-text">MPIOポリシー *Least Queue Depth* を選択します。</block>
+  <block id="48f410af916215d2a2be0bd124a643e8" category="admonition">推奨されるMPIOポリシーは最小キュー深度です。</block>
+  <block id="08d76a09b5d6a283d141ae9065966397" category="paragraph">Windows Host Utilitiesは、WindowsホストをNetApp SAN上の仮想ディスク（LUN）に接続できるようにする一連のソフトウェアプログラムとドキュメントです。Windows Server 2025ホストにWindows Host Utilitiesをインストールすると、Host Utilitiesを使用して、ONTAP LUNでのFCPおよびiSCSIプロトコル操作を管理できます。</block>
+  <block id="091aed91692a04ce6ad0541839b02947" category="list-title">RHEL 9.x リリースにおける iopolicy の変更点：</block>
+  <block id="0707cd8ba3d3eaf819e8cb5934d1406b" category="list-text">RHEL 9.7以降、デフォルトのiopolicyは<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>です。</block>
+  <block id="6dd1215fca272f169697bf6c34408569" category="list-text">RHEL 9.6では、<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>はデフォルトのiopolicyですが、<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>は設定可能なオプションとして利用可能です。</block>
+  <block id="881bb0b6f19cdea881df751a0438eda9" category="list-text">RHEL 9.5以前の場合、<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>はサポートされている唯一のNVMe-oF iopolicyです。</block>
+  <block id="787d38a4828e7d81406b81de37454b5d" category="list-text">NetApp ONTAPコントローラのiopolicyを設定する行を見つけます：</block>
+  <block id="83f639872ecd3f6ff088a3c5a0c37b60" category="listing-title">RHEL 9.7以降</block>
+  <block id="a9f38f5835506e466e6cbf39f39962fc" category="listing-title">RHEL 9.6以前</block>
+  <block id="f2fdbd48c8100825751c97772887c09d" category="admonition">RHEL 9.7以降のデフォルトのiopolicyは<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>です。RHEL 9.6以前のデフォルトのiopolicyは<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>です。</block>
+  <block id="85d0035119448ae71f110026a0f71dc6" category="list-text">ルールを変更する：</block>
+  <block id="6b355a1164829357de6bbac5d9fcabf5" category="paragraph"><block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>を<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>に変更：</block>
+  <block id="e56f72be69020404183f694aed8e176b" category="open-title">RHEL 9.6</block>
+  <block id="a9fad8f7f132c825d2aa4c9285fb6f84" category="paragraph"><block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>を<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>に変更します：</block>
+  <block id="8a76661c9500958b8ad0818090de4740" category="paragraph">次の出力例は、AFF、FAS、ASAシステム、およびNVMe/FC対応のASAシステム向けの2ノードONTAPコントローラでホストされているネームスペースを示しています。</block>
+  <block id="ff1e473600a5b3cd852432e72ade1b11" category="paragraph">次の出力例は、AFF、FAS、ASAシステム、およびNVMe/TCPを使用するASAシステム向けの、2ノードのONTAPコントローラでホストされているネームスペースを示しています。</block>
+  <block id="e67f166a4c6ab64575beafed2d1018da" category="paragraph"><block ref="1d871fa88754498eb3c93e5a73370e81" category="inline-link-macro-rx"></block> <block ref="98cde0f298ea633cfeb88af14a1c9aa9" category="inline-link-macro-rx"></block></block>
+  <block id="ba9e0cfa3efc382ccd2e0d5bebbc77f9" category="summary">Windows Server 2012 R2を実行しているホストで、ONTAPネームスペースと連携して動作するようにNVMe over Fibre Channel（NVMe/FC）を構成できます。</block>
+  <block id="a64cf4aa4ebe390d3c49afcdb4071013" category="summary">ONTAPネームスペースで動作するように、Windows Server 2016を実行しているホストでNVMe over Fibre Channel（NVMe/FC）を構成できます。</block>
+  <block id="24d704f8a7bd21d9ff21d8245c916072" category="summary">Windows Server 2019を実行しているホストでNVMe over Fibre Channel（NVMe/FC）を構成し、ONTAPネームスペースで動作させることができます。</block>
+  <block id="95647bc5c51bb9d54e8e2a3ed973cae0" category="summary">ONTAPネームスペースで動作するように、Windows Server 2022を実行しているホストでNVMe over Fibre Channel（NVMe/FC）を設定できます。</block>
+  <block id="e2394397c76bfb1826c11c873154b1a9" category="summary">ONTAPネームスペースを使用するWindows Server 2025のNVMe/FCホスト構成。</block>
+  <block id="1df3e24f3b842b072224fecdb054876d" category="paragraph">ONTAPネームスペースで動作するように、Windows Server 2025を実行しているホストでNVMe over Fibre Channel（NVMe/FC）を構成できます。</block>
 </blocks>

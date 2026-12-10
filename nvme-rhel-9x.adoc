@@ -16,7 +16,7 @@ summary: ONTAPを使用した RHEL 9.x 向け NVMe-oF ホストの設定方法
 
 
 [role="lead"]
-Red Hat Enterpirse Linux (RHEL) ホストは、非対称名前空間アクセス (ANA) を備えた NVMe over Fibre Channel (NVMe/FC) および NVMe over TCP (NVMe/TCP) プロトコルをサポートします。  ANA は、iSCSI および FCP 環境における非対称論理ユニット アクセス (ALUA) と同等のマルチパス機能を提供します。
+Red Hat Enterprise Linux（RHEL）ホストは、非対称ネームスペースアクセス（ANA）によるNVMe over Fibre Channel（NVMe/FC）およびNVMe over TCP（NVMe/TCP）プロトコルをサポートしています。ANAは、iSCSIおよびFCP環境における非対称論理ユニットアクセス（ALUA）と同等のマルチパス機能を提供します。
 
 RHEL 9.x 用の NVMe over Fabrics (NVMe-oF) ホストを構成する方法を学習します。詳細なサポートと機能情報については、 link:nvme-rhel-supported-features.html["RHEL ONTAPのサポートと機能"]。
 
@@ -61,7 +61,7 @@ RHEL カーネルバージョンの例:
 +
 [listing]
 ----
-5.14.0-687.5.3.el9_8.x86_64
+5.14.0-741.20.1.el9_9.x86_64
 ----
 . 「 nvme-cli 」パッケージをインストールします。
 +
@@ -89,7 +89,7 @@ rpm -qa|grep libnvme
 +
 [listing]
 ----
-libnvme-1.16.1-3.el9_8.x86_64
+libnvme-1.16.2-1.el9.x86_64
 ----
 . ホスト上で、hostnqn文字列を確認します。  `/etc/nvme/hostnqn` ：
 +
@@ -109,7 +109,7 @@ nqn.2014-08.org.nvmexpress:uuid:4c4cxxxx-0056-xxxx-8048-b9cxxxx25633
 +
 [source, cli]
 ----
-::> vserver nvme subsystem host show -vserver vs_188
+::> vserver nvme subsystem host show -vserver vs_coexistence
 ----
 +
 .例を示します
@@ -197,8 +197,8 @@ cat /sys/class/scsi_host/host*/fwrev
 +
 [listing]
 ----
-14.4.725.15, sli-4:6:d
-14.4.725.15, sli-4:6:d
+14.4.900.12, sli-4:6:d
+14.4.900.12, sli-4:6:d
 ----
 .. 受信トレイのドライバーのバージョンを表示します。
 +
@@ -280,7 +280,7 @@ FCP CMPL: xb 00000000 Err 00000000
 
 NVME Initiator Enabled
 XRI Dist lpfc1 Total 6144 IO 5894 ELS 250
-NVME LPORT lpfc1 WWPN x100000109b954519 WWNN x200000109b954519 DID x081600 ONLINE
+NVME LPORT lpfc1 WWPN x100000109b954519 WWNN x200000109b954519 DID x081600 *ONLINE*
 
 NVME Statistics
 LS: Xmt 0000000000 Cmpl 0000000000 Abort 00000000
@@ -341,8 +341,8 @@ cat /sys/class/fc_host/host*/symbolic_name
 +
 [listing]
 ----
-QLE2872 FW:v9.15.17 DVR:v10.02.10.100-k
-QLE2872 FW:v9.15.17 DVR:v10.02.10.100-k
+SN1700Q FW:v9.15.05 DVR:v10.02.10.100-k
+SN1700Q FW:v9.15.05 DVR:v10.02.10.100-k
 ----
 . 確認します `ql2xnvmeenable` が設定されます。これにより、MarvellアダプタをNVMe/FCイニシエータとして機能させることができます。
 +
@@ -521,13 +521,11 @@ RHEL 9.4以降、NVMe/TCPの設定は `ctrl_loss_tmo timeout`自動的に「オ�
 [[step-4-optionally-modify-the-iopolicy-in-the-udev-rules]]
 == ステップ4: オプションとして、udevルールのiopolicyを変更します。
 
-.RHEL 9.x リリースにおける iopolicy の変更点
-* RHEL 9.7以降、デフォルトのiopolicyはqueue-depthです。
-* RHEL 9.6では、ラウンドロビンがデフォルトのiopolicyですが、queue-depthは設定可能なオプションとして利用できます。
-* RHEL 9.6より前は、ラウンドロビンがサポートされている唯一のNVMe-oF iopolicyです。
+.RHEL 9.x リリースにおける iopolicy の変更点：
+* RHEL 9.7以降、デフォルトのiopolicyは `queue-depth`です。
+* RHEL 9.6では、 `round-robin`はデフォルトのiopolicyですが、 `queue-depth`は設定可能なオプションとして利用可能です。
+* RHEL 9.5以前の場合、 `round-robin`はサポートされている唯一のNVMe-oF iopolicyです。
 
-
-RHEL 9.6 を使用していて、iopolicy を `queue-depth`に変更したい場合は、udev ルールファイルを以下のように変更してください：
 
 .手順
 . ルート権限でテキスト エディターで udev ルール ファイルを開きます。
@@ -544,18 +542,49 @@ RHEL 9.6 を使用していて、iopolicy を `queue-depth`に変更したい場
 ----
 vi /usr/lib/udev/rules.d/71-nvmf-netapp.rules
 ----
-. 次の例のルールに示すように、 NetApp ONTAPコントローラの iopolicy を設定する行を見つけます。
+. NetApp ONTAPコントローラのiopolicyを設定する行を見つけます：
 +
+[role="tabbed-block"]
+====
+.RHEL 9.7以降
+[listing]
+----
+ACTION=="add", SUBSYSTEM=="nvme-subsystem", ATTR{subsystype}=="nvm",
+ATTR{model}=="NetApp ONTAP Controller", ATTR{iopolicy}="queue-depth"
+----
+.RHEL 9.6以前
 [listing]
 ----
 ACTION=="add", SUBSYSTEM=="nvme-subsystem", ATTR{subsystype}=="nvm", ATTR{model}=="NetApp ONTAP Controller", ATTR{iopolicy}="round-robin"
 ----
-. ルールを修正して `round-robin`なる `queue-depth`:
+====
 +
-[source, cli]
+
+NOTE: RHEL 9.7以降のデフォルトのiopolicyは `queue-depth`です。RHEL 9.6以前のデフォルトのiopolicyは `round-robin`です。
+
+. ルールを変更する：
++
+[role="tabbed-block"]
+====
+.RHEL 9.7以降
+--
+ `queue-depth`を `round-robin`に変更：
+
+[listing]
+----
+ACTION=="add", SUBSYSTEM=="nvme-subsystem", ATTR{subsystype}=="nvm", ATTR{model}=="NetApp ONTAP Controller", ATTR{iopolicy}="round-robin"
+----
+--
+.RHEL 9.6
+--
+ `round-robin`を `queue-depth`に変更します：
+
+[listing]
 ----
 ACTION=="add", SUBSYSTEM=="nvme-subsystem", ATTR{subsystype}=="nvm", ATTR{model}=="NetApp ONTAP Controller", ATTR{iopolicy}="queue-depth"
 ----
+--
+====
 . udev ルールを再読み込みし、変更を適用します。
 +
 [source, cli]
@@ -570,17 +599,10 @@ udevadm trigger --subsystem-match=nvme-subsystem
 cat /sys/class/nvme-subsystem/<subsystem>/iopolicy
 ----
 +
-次の出力が表示されます。
-
-+
-[listing]
-----
-queue-depth
-----
-
-
 
 NOTE: 新しい iopolicy は、一致するNetApp ONTAPコントローラ デバイスに自動的に適用されます。再起動する必要はありません。
+
+
 
 
 
@@ -638,16 +660,15 @@ systemctl status nvmf-autoconnect.service
 ====
 [listing]
 ----
-○ nvmf-autoconnect.service - Connect NVMe-oF subsystems automatically during boot
+○  nvmf-autoconnect.service - Connect NVMe-oF subsystems automatically during boot
      Loaded: loaded (/usr/lib/systemd/system/nvmf-autoconnect.service; enabled; preset: disabled)
-     Active: inactive (dead) since Thu 2026-05-21 10:20:23 EDT; 10min ago
-    Process: 7484 ExecStart=/usr/sbin/nvme connect-all --context=autoconnect (code=exited, status=0/SUCCESS)
-   Main PID: 7484 (code=exited, status=0/SUCCESS)
-        CPU: 30ms
+     Active: inactive (dead) since Sat 2026-10-24 04:54:22 EDT; 5 days ago
+   Main PID: 8833 (code=exited, status=0/SUCCESS)
+        CPU: 42ms
 
-May 21 10:20:23 SR650-N-13-89 systemd[1]: Starting Connect NVMe-oF subsystems automatically during boot...
-May 21 10:20:23 SR650-N-13-89 systemd[1]: nvmf-autoconnect.service: Deactivated successfully.
-May 21 10:20:23 SR650-N-13-89 systemd[1]: Finished Connect NVMe-oF subsystems automatically during boot.
+Oct 24 04:54:22 R650-14-188 systemd[1]: Starting Connect NVMe-oF subsystems automatically during boot...
+Oct 24 04:54:22 R650-14-188 systemd[1]: nvmf-autoconnect.service: Deactivated successfully.
+Oct 24 04:54:22 R650-14-188 systemd[1]: Finished Connect NVMe-oF subsystems automatically during boot.
 ----
 ====
 . が有効であることを確認し `nvmefc-boot-connections.service`ます。
@@ -662,16 +683,15 @@ systemctl status nvmefc-boot-connections.service
 ====
 [listing]
 ----
-nvmefc-boot-connections.service - Auto-connect to subsystems on FC-NVME devices found during boot
+○  nvmefc-boot-connections.service - Auto-connect to subsystems on FC-NVME devices found during boot
      Loaded: loaded (/usr/lib/systemd/system/nvmefc-boot-connections.service; enabled; preset: enabled)
-     Active: inactive (dead) since Thu 2026-05-21 10:20:04 EDT; 16min ago
-    Process: 3427 ExecStart=/bin/sh -c echo add > /sys/class/fc/fc_udev_device/nvme_discovery (code=exited, status=0/SUCCESS)
-   Main PID: 3427 (code=exited, status=0/SUCCESS)
-        CPU: 18ms
+     Active: inactive (dead) since Sat 2026-10-24 04:54:11 EDT; 5 days ago
+   Main PID: 4496 (code=exited, status=0/SUCCESS)
+        CPU: 13ms
 
-May 21 10:20:04 SR650-N-13-89 systemd[1]: Starting Auto-connect to subsystems on FC-NVME devices found during boot...
-May 21 10:20:04 SR650-N-13-89 systemd[1]: nvmefc-boot-connections.service: Deactivated successfully.
-May 21 10:20:04 SR650-N-13-89 systemd[1]: Finished Auto-connect to subsystems on FC-NVME devices found during boot.
+Oct 24 04:54:11 R650-14-188 systemd[1]: Starting Auto-connect to subsystems on FC-NVME devices found during boot...
+Oct 24 04:54:11 R650-14-188 systemd[1]: nvmefc-boot-connections.service: Deactivated successfully.
+Oct 24 04:54:11 R650-14-188 systemd[1]: Finished Auto-connect to subsystems on FC-NVME devices found during boot.
 ----
 ====
 
@@ -725,11 +745,19 @@ cat /sys/class/nvme-subsystem/nvme-subsys*/iopolicy
 次の出力が表示されます。
 
 +
+[role="tabbed-block"]
+====
+.RHEL 9.7以降
 [listing]
 ----
 queue-depth
-queue-depth
 ----
+.RHEL 9.6以前
+[listing]
+----
+round-robin
+----
+====
 
 
 . ネームスペースが作成され、ホストで正しく検出されたことを確認します。
@@ -759,17 +787,13 @@ Namespace Usage    Format             FW             Rev
 nvme list-subsys /dev/<controller_ID>
 ----
 +
-
-NOTE: ONTAP 9.16.1 以降、NVMe/FC および NVMe/TCP は ASA r2 システム上のすべての最適化されたパスを報告します。
-
-+
 [role="tabbed-block"]
 ====
 .NVMe/FC
 --
-次の出力例は、NVMe/FC を使用する AFF、FAS、ASA システムおよび ASA r2 システム用の 2 ノード ONTAP コントローラでホストされているネームスペースを示しています。
+次の出力例は、AFF、FAS、ASAシステム、およびNVMe/FC対応のASAシステム向けの2ノードONTAPコントローラでホストされているネームスペースを示しています。
 
-.AFF、FAS、ASA出力例を表示します。
+.AFF、FAS、およびASA（アクティブ / アクティブ-SCSIのみ）の出力例を表示
 [%collapsible]
 =====
 [listing, subs="+quotes"]
@@ -783,7 +807,7 @@ nvme-subsys5 - NQN=nqn.1992-08.com.netapp:sn.f7565b15a66911ef9668d039ea951c46:su
 +- nvme71 fc traddr=nn-0x2036d039ea951c45:pn-0x203ad039ea951c45,host_traddr=nn-0x2000f4c7aa0cd7c3:pn-0x2100f4c7aa0cd7c3 *live non-optimized*
 ----
 =====
-.ASA r2 の出力例を表示
+.ASA（アクティブ / アクティブ）の出力例を表示
 [%collapsible]
 =====
 [listing, subs="+quotes"]
@@ -800,9 +824,9 @@ nvme-subsys96 - NQN=nqn.1992-08.om.netapp:sn.b351b2b6777b11f0b3c2d039ea5cfc91:su
 --
 .NVMe/FC
 --
-次の出力例は、NVMe/TCP を使用する AFF、FAS、ASA システムおよび ASA r2 システム用の 2 ノード ONTAP コントローラでホストされているネームスペースを示しています。
+次の出力例は、AFF、FAS、ASAシステム、およびNVMe/TCPを使用するASAシステム向けの、2ノードのONTAPコントローラでホストされているネームスペースを示しています。
 
-.AFF、FAS、ASA出力例を表示します。
+.AFF、FAS、およびASA（アクティブ / アクティブ-SCSIのみ）の出力例を表示
 [%collapsible]
 =====
 [listing, subs="+quotes"]
@@ -816,7 +840,7 @@ nvme-subsys4 - NQN=nqn.1992-08.com.netapp:sn.64e65e6caae711ef9668d039ea951c46:su
  +- nvme53 tcp traddr=192.168.20.21,trsvcid=4420,host_traddr=192.168.20.1,src_addr=192.168.20.1 *live optimized*
 ----
 =====
-.ASA r2 の出力例を表示
+.ASA（アクティブ / アクティブ）の出力例を表示
 [%collapsible]
 =====
 [listing, subs="+quotes"]
