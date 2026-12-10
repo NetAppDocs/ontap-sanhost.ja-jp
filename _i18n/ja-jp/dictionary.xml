@@ -2358,8 +2358,6 @@ FCドライバのバインドが<block ref="b9ca0a083600812be33f42f91f00492c" pr
   <block id="63c3f0dce3adfd21858e4906af8b540e" category="cell">ONTAPバージョン9.9.1でNVMe/FCプロトコルを使用するとONTAPノードが動作しなくなる</block>
   <block id="75fe6ffd14185a732fe5c93e3655894f" category="cell">ONTAP 9.9.1では、NVMeの「abort」コマンドのサポートが導入されました。ONTAPがパートナーコマンドを待機しているNVMe融合コマンドを中止する「abort」コマンドを受信すると、ONTAPノードの停止が発生します。この問題は、NVMe融合コマンド（ESXなど）とファイバチャネル（FC）トランスポートを使用するホストでのみ発生します。</block>
   <block id="8f0a705220613d95434cdb5a4fcab23b" category="paragraph">Linux VMがvSphere 8.x以降を実行し、仮想NVMe（vNVMe）アダプタを使用している場合、vNVMeの再試行操作がデフォルトで無効になっているため、I/Oエラーが発生します。古いカーネルを実行しているLinux VMが、全パスダウン（APD）時や高負荷のI/O時に中断されるのを避けるため、VMwareはvNVMe再試行操作を無効にするための調整可能な機能「VSCSIDisableNvmeRetry」を導入しました。</block>
-  <block id="439f9f6575b13433a06a0706d7693a1a" category="list-text">RHEL 10.1以降、デフォルトのiopolicyはqueue-depthです。</block>
-  <block id="729803330c2c3ddc5602fa6a32ed6680" category="paragraph">次の出力例は、NVMe/FC を使用する AFF、FAS、ASA システムおよび ASA r2 システム用の 2 ノード ONTAP コントローラでホストされているネームスペースを示しています。</block>
   <block id="457f54f6cefd10b25a3bedd3ee0e4fa3" category="example-title">AFF、FAS、ASA出力例を表示します。</block>
   <block id="4cbc3c8523dd8f70db284b7defb44454" category="paragraph">次の出力例は、NVMe/TCP を使用する AFF、FAS、ASA システムおよび ASA r2 システム用の 2 ノード ONTAP コントローラでホストされているネームスペースを示しています。</block>
   <block id="88694bea2b4bb7ab31183cf89c0abc9a" category="open-title">Oracle Linuxホスト</block>
@@ -2420,7 +2418,6 @@ FCドライバのバインドが<block ref="b9ca0a083600812be33f42f91f00492c" pr
   <block id="7fdeebee493b9a3e417668ecac67c728" category="paragraph">NVMe over Fabrics （NVMe-oF）を使用したホスト構成でサポートされる機能は、ONTAP および Oracle Linux のバージョンによって異なります。</block>
   <block id="b4979b8a9257fbc55c7cf680ad6bbf80" category="cell">NVMe/FC および NVMe/TCP は、ASA r2 システムのすべての最適化されたパスを報告します</block>
   <block id="11b1dc19c767a0b45a9e30a60b2b5afc" category="paragraph">NVMe over Fabrics （NVMe-oF）を使用したホスト構成でサポートされる機能は、ONTAP および Proxmox のバージョンによって異なります。</block>
-  <block id="25aca67f3cb7f286630b231a00c56019" category="paragraph">RHEL 10.0では、デフォルトのiopolicyはラウンドロビンですが、queue-depthは設定可能なオプションとして利用できます。RHEL 10.0を使用している場合は、udevルールファイルを変更することで、iopolicyをqueue-depthに変更できます。</block>
   <block id="60b443dae63268022d6d8cb29a7515ea" category="paragraph">NVMe over Fabrics （NVMe-oF）を使用したホスト構成でサポートされる機能は、ONTAP および RHEL のバージョンによって異なります。</block>
   <block id="c5b4acb51d8f8e0f3d63059f404108e9" category="paragraph">NVMe over Fabrics （NVMe-oF）を使用したホスト構成でサポートされる機能は、ONTAP および Rocky Linux のバージョンによって異なります。</block>
   <block id="f5d5b6b76188147e08fc97838c63aedb" category="paragraph">NVMe over Fabrics （NVMe-oF）を使用したホスト構成でサポートされる機能は、お使いの ONTAP および SUSE Linux Enterprise Server のバージョンによって異なります。</block>
@@ -2485,7 +2482,6 @@ FCドライバのバインドが<block ref="b9ca0a083600812be33f42f91f00492c" pr
   <block id="e6b48bcfb6f38c19b1d9f9b46825750b" category="doc">ONTAPストレージ用にWindows Server 2019をNVMe/FCで構成する</block>
   <block id="054bbd1c65edaf2cf2b1789f41c702f0" category="doc">ONTAPストレージのSANホスト構成について</block>
   <block id="2b965faf8670edf168c87cc3e4cd7f22" category="doc">Linuxホスト上のONTAPストレージを使用したNVMe-oFのトラブルシューティング</block>
-  <block id="108d95e5dc2ef949553c9a0fafc69b42" category="sidebar">SAN Tollkitについて学ぶ</block>
   <block id="99d9fff5cb102bc1af76475056d30628" category="sidebar">FCPとiSCSIの設定について</block>
   <block id="2577436e0a1529b400f7af13bf054dd3" category="sidebar">NVMe-oFの設定について学ぶ</block>
   <block id="e00f09f4cda9392c891c49988b80edc8" category="sidebar">SLES-FCP</block>
@@ -2562,4 +2558,10 @@ FCドライバのバインドが<block ref="b9ca0a083600812be33f42f91f00492c" pr
   <block id="95647bc5c51bb9d54e8e2a3ed973cae0" category="summary">ONTAPネームスペースで動作するように、Windows Server 2022を実行しているホストでNVMe over Fibre Channel（NVMe/FC）を設定できます。</block>
   <block id="e2394397c76bfb1826c11c873154b1a9" category="summary">ONTAPネームスペースを使用するWindows Server 2025のNVMe/FCホスト構成。</block>
   <block id="1df3e24f3b842b072224fecdb054876d" category="paragraph">ONTAPネームスペースで動作するように、Windows Server 2025を実行しているホストでNVMe over Fibre Channel（NVMe/FC）を構成できます。</block>
+  <block id="1d630254d2c5367f0b0576a10d6ac199" category="paragraph">デフォルトのiopolicyはRHEL 10.xリリースによって異なります：</block>
+  <block id="308de3ecc72ccc9e836a5545898b655d" category="list-text">RHEL 10.1以降、デフォルトのiopolicyは<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>です。</block>
+  <block id="b67eadb59a4160d817c30976cc35992c" category="list-text">RHEL 10.0 では、デフォルトの iopolicy は<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>ですが、<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>も設定可能なオプションとして利用可能です。</block>
+  <block id="58e3e8e4b74968595e295f10fb7ee4c0" category="listing-title">RHEL 10.1以降</block>
+  <block id="f50ad339a2fcf7aedfe431f3ae3ef107" category="listing-title">RHEL 10.0</block>
+  <block id="8b6ddde590b02c9283e66c1085fa1c89" category="admonition">RHEL 10.1以降のデフォルトのiopolicyは<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>です。RHEL 10.0のデフォルトのiopolicyは<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>です。</block>
 </blocks>
